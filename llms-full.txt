@@ -2,7 +2,6 @@
 
 Canonical URL: https://vishalsahu.github.io/
 Summary File: https://vishalsahu.github.io/llms.txt
-Resume PDF: https://vishalsahu.github.io/assets/Vishal-Sahu.pdf
 Email: vishalsahu.live@gmail.com
 LinkedIn: https://www.linkedin.com/in/sahu-vishal/
 GitHub: https://github.com/VishalSahu

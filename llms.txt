@@ -9,7 +9,6 @@
 - Email: vishalsahu.live@gmail.com
 - LinkedIn: https://www.linkedin.com/in/sahu-vishal/
 - GitHub: https://github.com/VishalSahu
-- Resume (PDF): https://vishalsahu.github.io/assets/Vishal-Sahu.pdf
 - Full Portfolio Context: https://vishalsahu.github.io/llms-full.txt
 
 ## Case Studies
