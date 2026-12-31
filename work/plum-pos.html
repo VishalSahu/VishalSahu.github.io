@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plum POS — Offline-First Android Checkout | Vishal Sahu</title>
+<meta name="description" content="How Vishal Sahu built offline-first Android checkout in Plum POS using Room, Kotlin Coroutines, Retrofit retry queues, and fast menus across 444+ stores.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Vishal Sahu">
+<link rel="canonical" href="https://vishalsahu.github.io/work/plum-pos">
+<link rel="alternate" type="text/plain" href="https://vishalsahu.github.io/llms.txt" title="LLM-friendly portfolio summary">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plum POS — Keeping Checkout Open When Store Wi-Fi Drops">
+<meta property="og:description" content="Offline-first Android point-of-sale workflows using Room, Kotlin Coroutines, Retrofit retry logic, and RecyclerView optimization across 444+ locations.">
+<meta property="og:url" content="https://vishalsahu.github.io/work/plum-pos">
+<meta property="og:site_name" content="Vishal Sahu — Android Engineer">
+<meta property="og:image" content="https://vishalsahu.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plum POS — Offline-First Android Case Study | Vishal Sahu">
+<meta name="twitter:description" content="Room local state, idempotent retry queues, and smooth tablet performance across 444+ locations.">
+<meta name="twitter:image" content="https://vishalsahu.github.io/assets/og-image.png">
+<link rel="icon" href="../mark.svg">
+<link rel="preload" as="font" href="../assets/inter.ttf" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>.case{max-width:780px;margin:0 auto;padding:36px 0 72px}.case h1{font-size:clamp(38px,5vw,66px);margin:14px 0 12px;letter-spacing:-.045em;line-height:1.08}.case .lead{font-size:clamp(20px,2vw,26px);font-weight:620;color:var(--ink);letter-spacing:-.03em;margin:10px 0 18px;line-height:1.25}.case h2{font-size:22px;line-height:1.25;letter-spacing:-.035em;font-weight:700;margin:32px 0 8px}.case img{height:auto}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Plum POS — Keeping checkout open when store Wi-Fi drops",
+      "description": "How Vishal Sahu built offline-first restaurant POS workflows in Android using Room, Kotlin Coroutines, custom Retrofit retry queues, and RecyclerView tuning.",
+      "url": "https://vishalsahu.github.io/work/plum-pos",
+      "image": "https://vishalsahu.github.io/assets/og-image.png",
+      "author": { "@type": "Person", "@id": "https://vishalsahu.github.io/#person", "name": "Vishal Sahu", "url": "https://vishalsahu.github.io/" },
+      "publisher": { "@type": "Person", "name": "Vishal Sahu", "url": "https://vishalsahu.github.io/" },
+      "about": ["Android POS", "Offline-First Architecture", "Room Database", "Kotlin Coroutines", "Retrofit", "RecyclerView Performance"],
+      "dateModified": "2026-12-31",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Vishal Sahu", "item": "https://vishalsahu.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Plum POS", "item": "https://vishalsahu.github.io/work/plum-pos" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+</svg>
+<header>
+<a class="logo" href="/" aria-label="Vishal Sahu home">VS<i>.</i></a>
+<nav id="links"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#engineering">Engineering</a><a href="/#about">About</a></nav>
+<a class="pill" href="/#contact">Let’s talk <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Navigation menu"><svg><path d="M1 6h20M1 15h20"/></svg></button>
+</header>
+<main>
+<article class="case">
+<a class="project-link" href="/#work">← Back to portfolio</a>
+<small>Restaurant point of sale</small>
+<h1>Plum POS<i>.</i></h1>
+<p class="lead">Keeping checkout open when store Wi-Fi drops</p>
+<p>I built Android checkout features for restaurant staff, from entering orders and splitting bills to settling payments and printing receipts. The challenge was keeping those workflows responsive on older hardware and unreliable networks.</p>
+<figure>
+<figcaption>How orders move through Plum POS</figcaption>
+<small>Order entry</small>
+<ol><li>Customer phone or kiosk</li><li>Plum POS</li><li>Cashier screen</li></ol>
+<small>During an outage</small>
+<ol><li>Cashier enters an order</li><li>Room stores local state</li><li>Order waits for sync</li></ol>
+<small>After reconnection</small>
+<ol><li>Pending orders</li><li>Retrofit retries</li><li>Order sync resumes</li></ol>
+</figure>
+<h2>Keeping a local copy</h2>
+<p>Waiting for the server on every order would interrupt billing during a network outage. I used Room to preserve order state locally so the cashier could continue working.</p>
+<h2>Retrying interrupted submissions</h2>
+<p>The risk on reconnect was sending the same order twice. I worked on retry queues, local state synchronization and custom Retrofit retry logic to avoid duplicate submissions.</p>
+<h2>Keeping the main thread free</h2>
+<p>I moved database operations and API parsing off the main thread using Kotlin Coroutines. I also tuned RecyclerView rendering and memory use so large menus stayed responsive on lower-spec tablets.</p>
+<p class="result">Cashiers can keep billing through Wi-Fi interruptions. Plum POS is part of the wider suite used at 444+ restaurant and retail locations.</p>
+<p><a class="project-link" href="/work/plum-ordering">See how Plum Ordering connects to Plum POS →</a></p>
+</article>
+</main>
+<footer id="contact"><small>Interested in Senior Android Developer roles</small><h2>Let’s talk<i>.</i></h2>
+<a href="mailto:vishalsahu.live@gmail.com">vishalsahu.live@gmail.com <svg><use href="#arrow"/></svg></a>
+<div><a href="https://www.linkedin.com/in/sahu-vishal/" rel="me noopener">LinkedIn ↗</a><a href="https://github.com/VishalSahu" rel="me noopener">GitHub ↗</a><a href="../assets/Vishal-Sahu.pdf" download>Résumé ↓</a><a href="/">Home ↑</a></div></footer>
+<script>const m=document.querySelector('#menu'),t=s=>{document.querySelector('nav').classList.toggle('open',s);m.setAttribute('aria-expanded',s)};document.addEventListener('click',e=>t(m.contains(e.target)&&m.getAttribute('aria-expanded')==='false'));document.addEventListener('keydown',e=>{if(e.key==='Escape')t(false)});</script>
+</body>
+</html>

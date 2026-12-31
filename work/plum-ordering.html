@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plum Ordering — Multi-Brand Android App | Vishal Sahu</title>
+<meta name="description" content="How Vishal Sahu built Plum Ordering for 3 restaurant brands from one Android codebase using Gradle product flavors, backend menus, Stripe, and gift cards.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Vishal Sahu">
+<link rel="canonical" href="https://vishalsahu.github.io/work/plum-ordering">
+<link rel="alternate" type="text/plain" href="https://vishalsahu.github.io/llms.txt" title="LLM-friendly portfolio summary">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plum Ordering — Three Restaurant Brands, One Android Codebase">
+<meta property="og:description" content="Multi-brand Android ordering and payments built with Gradle product flavors, backend-driven menus, Stripe, gift cards, and QR loyalty redemption.">
+<meta property="og:url" content="https://vishalsahu.github.io/work/plum-ordering">
+<meta property="og:site_name" content="Vishal Sahu — Android Engineer">
+<meta property="og:image" content="https://vishalsahu.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plum Ordering — Multi-Brand Android Case Study | Vishal Sahu">
+<meta name="twitter:description" content="Three branded Google Play apps from one shared Android codebase with dynamic backend menus and Stripe checkout.">
+<meta name="twitter:image" content="https://vishalsahu.github.io/assets/og-image.png">
+<link rel="icon" href="../mark.svg">
+<link rel="preload" as="font" href="../assets/inter.ttf" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>.case{max-width:780px;margin:0 auto;padding:36px 0 72px}.case h1{font-size:clamp(38px,5vw,66px);margin:14px 0 12px;letter-spacing:-.045em;line-height:1.08}.case .lead{font-size:clamp(20px,2vw,26px);font-weight:620;color:var(--ink);letter-spacing:-.03em;margin:10px 0 18px;line-height:1.25}.case h2{font-size:22px;line-height:1.25;letter-spacing:-.035em;font-weight:700;margin:32px 0 8px}.case img{height:auto}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Plum Ordering — Three restaurant brands, one Android codebase",
+      "description": "How Vishal Sahu built and published Plum Ordering for Dunn Brothers, Famous Dave's, and Velarde Pizza from a single Android codebase using Gradle product flavors and backend-driven menus.",
+      "url": "https://vishalsahu.github.io/work/plum-ordering",
+      "image": "https://vishalsahu.github.io/assets/og-image.png",
+      "author": { "@type": "Person", "@id": "https://vishalsahu.github.io/#person", "name": "Vishal Sahu", "url": "https://vishalsahu.github.io/" },
+      "publisher": { "@type": "Person", "name": "Vishal Sahu", "url": "https://vishalsahu.github.io/" },
+      "about": ["Android", "Kotlin", "Gradle Product Flavors", "Stripe SDK", "Food Ordering Apps", "Multi-Tenant Architecture"],
+      "dateModified": "2026-12-31",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Vishal Sahu", "item": "https://vishalsahu.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Plum Ordering", "item": "https://vishalsahu.github.io/work/plum-ordering" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+</svg>
+<header>
+<a class="logo" href="/" aria-label="Vishal Sahu home">VS<i>.</i></a>
+<nav id="links"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#engineering">Engineering</a><a href="/#about">About</a></nav>
+<a class="pill" href="/#contact">Let’s talk <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Navigation menu"><svg><path d="M1 6h20M1 15h20"/></svg></button>
+</header>
+<main>
+<article class="case">
+<a class="project-link" href="/#work">← Back to portfolio</a>
+<small>Food ordering &amp; payments</small>
+<h1>Plum Ordering<i>.</i></h1>
+<p class="lead">Three restaurant brands, one Android codebase</p>
+<p>I built and published Plum Ordering for dine-in and delivery. Each restaurant brand needed a distinct app, and individual stores needed to change their menus while customers were ordering.</p>
+<figure>
+<figcaption>Two ways to change the app</figcaption>
+<small>At build time</small>
+<ol><li>Shared Android code</li><li>Gradle product flavors</li><li>Branded Google Play releases</li></ol>
+<small>During service</small>
+<ol><li>Store updates its menu</li><li>Backend configuration</li><li>Android menu updates</li></ol>
+</figure>
+<h2>What stays shared</h2>
+<p>I kept ordering and payment logic in one codebase. Gradle product flavors package each brand separately, so a new brand can use the existing checkout flow.</p>
+<h2>What each store controls</h2>
+<p>I built menu screens that read prices, availability and item options from the backend. For example, a Famous Dave’s platter lets a customer pick one wing style and several sauces. Those rules can change independently of the app release.</p>
+<h2>Payments and order status</h2>
+<p>I integrated Stripe, store gift cards and QR loyalty redemption. I handled payment callbacks and failures, then connected order tracking to <a class="project-link" href="/work/plum-pos">Plum POS</a> so customers can see updates from the kitchen.</p>
+<p class="result">Dunn Brothers, FD Ordering and Velarde each have their own Google Play listing. Stores can update their menus without shipping a new Android build.</p>
+<h2>Published editions</h2>
+<div class="release-row">
+<a class="release" href="https://play.google.com/store/apps/details?id=com.plum.ordering.dbc" target="_blank" rel="noopener"><img width="50" height="50" alt="Dunn Brothers app icon" loading="lazy" src="../assets/plum-icon.png"><span>Dunn Brothers<span>Plum Ordering · Coffee · Pickup time &amp; drink customization</span></span></a>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.plum.ordering.dbc" target="_blank" rel="noopener" aria-label="Dunn Brothers on Google Play">Google Play <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="release-row">
+<a class="release" href="https://play.google.com/store/apps/details?id=com.plum.ordering.fd&amp;hl=en" target="_blank" rel="noopener"><img width="50" height="50" alt="FD Ordering app icon" loading="lazy" src="../assets/fd-icon.jpg"><span>FD Ordering<span>Plum Ordering · Famous Dave’s · Barbecue pickup menu</span></span></a>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.plum.ordering.fd&amp;hl=en" target="_blank" rel="noopener" aria-label="FD Ordering on Google Play">Google Play <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="release-row">
+<a class="release" href="https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&amp;hl=en" target="_blank" rel="noopener"><img width="50" height="50" alt="Velarde Pizza app icon" loading="lazy" src="../assets/verlardepizza-icon.png"><span>Velarde Daiquiris To Go<span>Plum Ordering · Velarde Pizza · Specials &amp; pizza builder</span></span></a>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&amp;hl=en" target="_blank" rel="noopener" aria-label="Velarde Daiquiris To Go on Google Play">Google Play <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="gallery">
+<img src="../assets/plum0.jpg" alt="Dunn Brothers pickup location and time" loading="lazy">
+<img src="../assets/plum1.jpg" alt="Dunn Brothers drink categories and best sellers" loading="lazy">
+<img src="../assets/fd1.png" alt="FD Ordering pickup menu" loading="lazy">
+<img src="../assets/verlardepizza1.png" alt="Velarde Pizza menu" loading="lazy">
+</div>
+</article>
+</main>
+<footer id="contact"><small>Interested in Senior Android Developer roles</small><h2>Let’s talk<i>.</i></h2>
+<a href="mailto:vishalsahu.live@gmail.com">vishalsahu.live@gmail.com <svg><use href="#arrow"/></svg></a>
+<div><a href="https://www.linkedin.com/in/sahu-vishal/" rel="me noopener">LinkedIn ↗</a><a href="https://github.com/VishalSahu" rel="me noopener">GitHub ↗</a><a href="../assets/Vishal-Sahu.pdf" download>Résumé ↓</a><a href="/">Home ↑</a></div></footer>
+<script>const m=document.querySelector('#menu'),t=s=>{document.querySelector('nav').classList.toggle('open',s);m.setAttribute('aria-expanded',s)};document.addEventListener('click',e=>t(m.contains(e.target)&&m.getAttribute('aria-expanded')==='false'));document.addEventListener('keydown',e=>{if(e.key==='Escape')t(false)});</script>
+</body>
+</html>

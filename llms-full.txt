@@ -1,0 +1,150 @@
+# Vishal Sahu — Full Portfolio Dossier
+
+Canonical URL: https://vishalsahu.github.io/
+Summary File: https://vishalsahu.github.io/llms.txt
+Resume PDF: https://vishalsahu.github.io/assets/Vishal-Sahu.pdf
+Email: vishalsahu.live@gmail.com
+LinkedIn: https://www.linkedin.com/in/sahu-vishal/
+GitHub: https://github.com/VishalSahu
+Location: Noida, Uttar Pradesh, India
+
+## Overview
+
+Vishal Sahu is an Android Engineer based in Noida, India with 4+ years of production experience building Android apps for restaurants and retailers. His work on the Plum suite covers offline checkout, payments, multi-brand ordering, and real-time order syncing across 444+ restaurant and retail locations. He has also built internal Flutter and Firebase tools for store operations teams, and used AI (Antigravity) to develop the full-stack storefront, admin dashboard, and artist portal for MySunflower.in.
+
+He is interested in Senior Android Developer roles.
+
+## Career Highlights
+
+- 4+ years building production Android applications
+- 444+ restaurant and retail locations running the Plum suite
+- 3 restaurant brands published on Google Play from one shared Android codebase
+- 2 awards at ANR Software Pvt. Ltd. (Employee of the Month and Star Trainee)
+
+## Work Experience
+
+### Android Developer — ANR Software Pvt. Ltd. (Noida, India)
+**Duration:** Aug 2022 — Present
+
+At ANR Software, Vishal works on the Android apps used by customers, cashiers, and store teams. He built and published Plum Ordering on Google Play and connected it to Plum POS.
+
+Key ownership areas:
+- **Ordering and payments:** Built QR table ordering, integrated Stripe and gift cards, and added QR loyalty redemption at checkout. Customers can follow live order updates from the kitchen.
+- **Cashier and kiosk workflows:** Built split billing, tax calculation, settlement, and receipt printing. Redesigned customer and kiosk screens to reduce taps at checkout.
+- **Android releases:** Set up Gradle product flavors for three restaurant brands (Dunn Brothers, Famous Dave's / FD Ordering, and Velarde Pizza / Velarde Daiquiris To Go). Each has its own Google Play listing and shares the same ordering and payment codebase.
+- **Tools for operations:** Built internal Flutter and Firebase tools to help the operations team onboard stores faster. Created Plum Wifi so staff can configure routers and troubleshoot kiosks.
+- **Recognition:** Awarded Employee of the Month and Star Trainee for POS and ordering releases.
+
+## Case Studies
+
+### 1. Plum Ordering — Multi-Brand Food Ordering & Payments
+URL: https://vishalsahu.github.io/work/plum-ordering
+Google Play (Dunn Brothers): https://play.google.com/store/apps/details?id=com.plum.ordering.dbc
+Google Play (Famous Dave's / FD Ordering): https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en
+Google Play (Velarde Daiquiris To Go / Velarde Pizza): https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en
+
+**Focus:** Three restaurant brands, one Android codebase.
+
+Vishal built and published Plum Ordering for dine-in and delivery. Each restaurant brand needed a distinct app, and individual stores needed to change their menus while customers were ordering.
+
+Two ways to change the app:
+- **At build time:** Shared Android code -> Gradle product flavors -> Branded Google Play releases.
+- **During service:** Store updates its menu -> Backend configuration -> Android menu updates.
+
+Engineering decisions:
+- **What stays shared:** Ordering and payment logic stay in one codebase. Gradle product flavors package each brand separately, so a new brand can reuse the existing checkout flow.
+- **What each store controls:** Menu screens read prices, availability, and item options from the backend (for example, a Famous Dave's sampler platter lets a customer pick one wing style and several sauces). Those rules can change independently of an app release.
+- **Payments and order status:** Integrated Stripe, store gift cards, and QR loyalty redemption. Handled payment callbacks and failures, and connected order tracking to Plum POS so customers see updates from the kitchen.
+
+**Result:** Dunn Brothers, FD Ordering, and Velarde each have their own Google Play listing. Stores can update their menus without shipping a new Android build.
+
+### 2. Plum POS — Offline-First Restaurant Point of Sale
+URL: https://vishalsahu.github.io/work/plum-pos
+
+**Focus:** Keeping checkout open when store Wi-Fi drops.
+
+Vishal built Android checkout features for restaurant staff, from entering orders and splitting bills to settling payments and printing receipts. The challenge was keeping those workflows responsive on older hardware and unreliable networks.
+
+How orders move through Plum POS:
+- **Order entry:** Customer phone or kiosk -> Plum POS -> Cashier screen.
+- **During an outage:** Cashier enters an order -> Room stores local state -> Order waits for sync.
+- **After reconnection:** Pending orders -> Retrofit retries -> Order sync resumes.
+
+Engineering decisions:
+- **Keeping a local copy:** Used Room to preserve order state locally so cashiers can continue billing during Wi-Fi outages.
+- **Retrying interrupted submissions:** Implemented retry queues, local state synchronization, and custom Retrofit retry logic to avoid duplicate order submissions on reconnect.
+- **Keeping the main thread free:** Moved database operations and API parsing off the main thread using Kotlin Coroutines, and tuned RecyclerView rendering and memory use so large menus stayed responsive on lower-spec POS tablets.
+
+**Result:** Cashiers can keep billing through Wi-Fi interruptions. Plum POS is part of the wider suite used at 444+ restaurant and retail locations.
+
+### 3. MySunflower.in — Full-Stack E-Commerce (AI-Assisted Development)
+URL: https://vishalsahu.github.io/work/mysunflower
+Live Website: https://www.mysunflower.in/
+
+**Focus:** An online shop for handmade gifts in Roorkee.
+
+Vishal built MySunflower.in with Antigravity, using AI across the frontend and backend. Customers shop for handmade greeting cards and gifts in Roorkee (including delivery checks for the IIT Roorkee campus), admins manage the store from their phones, and artists fulfill orders through their own portal.
+
+Payment confirmation flow: Server validates price -> Cashfree PG v3 -> Signed webhook -> Order status update.
+
+Engineering decisions:
+- **When a customer leaves for a UPI app:** Added automatic recovery for pending orders, server-side price validation, and Cashfree webhook signature verification using HMAC.
+- **Three roles, one application:** Built the storefront, mobile-first admin dashboard, and artist portal using Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS v4. Used Cloud Firestore Security Rules to control data access by role.
+- **From payment to fulfillment:** Added real-time inventory and profit tracking, interactive delivery maps with Leaflet, transactional emails via Resend, and encrypted Web Push notifications for the PWA with VAPID authentication.
+- **Mobile performance:** Used incremental static regeneration (ISR), WebP thumbnails, edge caching, and deferred hydration until browser idle. Monitored with Vercel Speed Insights and Microsoft Clarity.
+- **Local search:** Added Schema.org JSON-LD for the shop, products, and reviews, merchant listing product data, and IndexNow integration.
+
+**Result:** MySunflower reached the #1 spot on Google for targeted local searches in Roorkee.
+
+### 4. Store Onboarding — Internal Flutter & Firebase Tools
+URL: https://vishalsahu.github.io/work/store-onboarding
+
+**Focus:** Flutter and Firebase tools for operations teams.
+
+Flow: Operations team -> Flutter tools -> Firebase.
+
+Before a restaurant can take its first order, ANR's operations team needs to set up the location. Vishal built internal tools in Flutter and Firebase to help the team get new stores ready faster. Once a store opens, his Android work on Plum Ordering and Plum POS supports day-to-day service.
+
+## Additional Published Apps & Utilities
+
+- **Dunn Brothers (Plum Ordering · Coffee):** Customers choose a pickup time, find a nearby store, and customize drinks. Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.dbc
+- **FD Ordering (Plum Ordering · Famous Dave's):** Customers compare nearby locations, check open status, and browse pickup menus with configurable platter modifiers. Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en
+- **Velarde Daiquiris To Go (Plum Ordering · Velarde Pizza):** Branded pickup specials, pizza builder, and sides built from the shared codebase via Gradle product flavors. Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en
+- **Plant Ropan (On-demand garden care):** Contributed to the Android app for booking gardeners for balconies, homes, or commercial gardens, supporting one-time services and ongoing plans. Google Play: https://play.google.com/store/apps/details?id=com.plantropan.user
+- **Sahayee Captain (Ride management):** Contributed to the driver Android app for routes, passenger lists, and contacting riders, with English and Hindi interfaces. Google Play: https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee
+- **Plum Wifi (Store network utility):** Internal Android utility for store staff to configure restaurant routers, share Wi-Fi via QR code without typing passwords, and run background checks to verify terminals are on the right store network.
+
+## Technical Skills
+
+- **Android:** Kotlin, Java, Jetpack, ViewModel, LiveData, XML, Material Design
+- **Architecture:** MVVM, Clean Architecture, dependency injection, Gradle product flavors
+- **Data & concurrency:** Room, Coroutines, Flow, WorkManager, offline order sync
+- **APIs & payments:** Retrofit, OkHttp, REST, Stripe SDK, Cashfree PG v3, signed webhooks
+- **Debugging & releases:** Firebase Crashlytics, Postman, Git, GitLab CI/CD, Google Play
+- **Cloud & messaging:** Cloud Firestore, Firebase Cloud Messaging (FCM), Web Push, Resend
+- **Maps:** Google Maps, MapLibre, Leaflet
+- **Cross-platform:** Flutter (intermediate), Firebase
+- **AI-assisted full-stack:** Next.js 15, React 19, TypeScript, Tailwind CSS v4 (used on MySunflower.in)
+
+## Education
+
+- **Master of Computer Applications (MCA)** — KIET, Ghaziabad (Dec 2020 — Jun 2022)
+  - CGPA: 7.96/10
+  - Third place in a HackerRank coding competition
+
+## Frequently Asked Questions
+
+**Who is Vishal Sahu?**
+Vishal Sahu is an Android Engineer based in Noida, India with 4+ years of experience building offline-first POS apps, multi-brand food ordering apps, and payment workflows across 444+ restaurant and retail locations.
+
+**What does Vishal Sahu work on at ANR Software?**
+Since August 2022, Vishal has worked as an Android Developer at ANR Software Pvt. Ltd. in Noida, building Plum Ordering, Plum POS, Plum Wifi, and internal Flutter/Firebase store onboarding tools.
+
+**Which Android apps on Google Play has Vishal Sahu built or contributed to?**
+Dunn Brothers (`com.plum.ordering.dbc`), FD Ordering / Famous Dave's (`com.plum.ordering.fd`), Velarde Daiquiris To Go (`com.plum.ordering.verlardepizza`), Plant Ropan (`com.plantropan.user`), and Sahayee Captain (`com.panchpahadies.sahayee`).
+
+**How does Vishal Sahu handle offline POS checkout on Android?**
+In Plum POS, Vishal used Room to preserve local order state during Wi-Fi outages, Kotlin Coroutines to keep database and API parsing off the main thread, and custom Retrofit retry queues to sync pending orders on reconnect without duplicate submissions.
+
+**How can I contact Vishal Sahu for Senior Android Developer roles?**
+Email vishalsahu.live@gmail.com or connect on LinkedIn at https://www.linkedin.com/in/sahu-vishal/.

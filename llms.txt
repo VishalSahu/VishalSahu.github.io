@@ -1,0 +1,39 @@
+# Vishal Sahu — Android Engineer
+
+> Android Engineer in Noida, India with 4+ years of experience building offline-first POS systems, multi-brand food ordering apps, payments, and order syncing across 444+ restaurant and retail locations. Interested in Senior Android Developer roles.
+
+- Location: Noida, Uttar Pradesh, India
+- Current Role: Android Developer, ANR Software Pvt. Ltd. (Aug 2022 – Present)
+- Education: Master of Computer Applications (MCA), KIET, Ghaziabad (2020 – 2022, CGPA 7.96/10)
+- Recognition: Employee of the Month and Star Trainee at ANR Software; 3rd place in HackerRank coding competition
+- Email: vishalsahu.live@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sahu-vishal/
+- GitHub: https://github.com/VishalSahu
+- Resume (PDF): https://vishalsahu.github.io/assets/Vishal-Sahu.pdf
+- Full Portfolio Context: https://vishalsahu.github.io/llms-full.txt
+
+## Case Studies
+
+- [Plum Ordering](https://vishalsahu.github.io/work/plum-ordering): Multi-brand Android food ordering and payments app built from one codebase using Gradle product flavors for Dunn Brothers, Famous Dave's (FD Ordering), and Velarde Pizza.
+- [Plum POS](https://vishalsahu.github.io/work/plum-pos): Offline-first Android restaurant point-of-sale system using Room, Coroutines, custom Retrofit retry logic, and tuned RecyclerView performance across 444+ locations.
+- [MySunflower.in](https://vishalsahu.github.io/work/mysunflower): AI-assisted full-stack e-commerce storefront for handmade greeting cards and gifts in Roorkee (Next.js 15, React 19, TypeScript, Tailwind CSS v4, Firestore, Cashfree PG v3, signed webhooks).
+- [Store Onboarding](https://vishalsahu.github.io/work/store-onboarding): Internal Flutter and Firebase tools helping ANR's operations team onboard new restaurant locations faster.
+
+## Published Android Apps & Utilities
+
+- [Dunn Brothers (Plum Ordering)](https://play.google.com/store/apps/details?id=com.plum.ordering.dbc): Coffee ordering, pickup scheduling, store finder, drink customization.
+- [FD Ordering (Famous Dave's)](https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en): Barbecue pickup menu with backend-driven wing style and sauce modifiers.
+- [Velarde Daiquiris To Go (Velarde Pizza)](https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en): Branded pickup specials, pizza builder, and sides built from the shared Plum Ordering codebase.
+- [Plant Ropan](https://play.google.com/store/apps/details?id=com.plantropan.user): On-demand garden care booking app for one-time services and ongoing plans.
+- [Sahayee Captain](https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee): Bilingual (English/Hindi) ride management app for drivers.
+- Plum Wifi: Internal Android utility for configuring restaurant routers, QR Wi-Fi sharing, and validating kiosk/terminal network connections.
+
+## Core Technical Skills
+
+- Android: Kotlin, Java, Jetpack, ViewModel, LiveData, XML, Material Design
+- Architecture: MVVM, Clean Architecture, Dependency Injection, Gradle Product Flavors
+- Data & Concurrency: Room, Coroutines, Flow, WorkManager, Offline Order Sync
+- APIs & Payments: Retrofit, OkHttp, REST APIs, Stripe SDK, Cashfree PG v3, Signed Webhooks (HMAC)
+- Releases & Cloud: Firebase Crashlytics, Cloud Firestore, FCM, Web Push (VAPID), Resend, GitLab CI/CD, Google Play
+- Cross-Platform & Web: Flutter (intermediate), Firebase, Next.js 15, React 19, TypeScript, Tailwind CSS v4
+- Maps: Google Maps, MapLibre, Leaflet
