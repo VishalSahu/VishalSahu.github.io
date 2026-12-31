@@ -9,7 +9,7 @@ Location: Noida, Uttar Pradesh, India
 
 ## Overview
 
-Vishal Sahu is an Android Engineer based in Noida, India with 4+ years of production experience building Android apps for restaurants and retailers. His work on the Plum suite covers offline checkout, payments, multi-brand ordering, and real-time order syncing across 444+ restaurant and retail locations. He has also built internal Flutter and Firebase tools for store operations teams, and used AI (Antigravity) to develop the full-stack storefront, admin dashboard, and artist portal for MySunflower.in.
+Vishal Sahu is an Android Engineer based in Noida, India with 4+ years of production experience building Android apps for restaurants and retailers. His full-time work at ANR Software Pvt. Ltd. on the Plum suite covers offline checkout, payments, multi-brand ordering, and real-time order syncing across 444+ restaurant and retail locations, plus internal Flutter and Firebase tools for store operations teams. Outside work hours, he has explored AI-assisted full-stack development with an unpaid personal weekend project (MySunflower.in) and made unpaid personal learning contributions to two Android apps (Plant Ropan and Sahayee Captain).
 
 He is interested in Senior Android Developer roles.
 
@@ -76,13 +76,13 @@ Engineering decisions:
 
 **Result:** Cashiers can keep billing through Wi-Fi interruptions. Plum POS is part of the wider suite used at 444+ restaurant and retail locations.
 
-### 3. MySunflower.in — Full-Stack E-Commerce (AI-Assisted Development)
+### 3. MySunflower.in — Personal Weekend Project (Unpaid · AI-Assisted)
 URL: https://vishalsahu.github.io/work/mysunflower
 Live Website: https://www.mysunflower.in/
 
-**Focus:** An online shop for handmade gifts in Roorkee.
+**Focus:** Exploring AI-assisted full-stack development outside work hours.
 
-Vishal built MySunflower.in with Antigravity, using AI across the frontend and backend. Customers shop for handmade greeting cards and gifts in Roorkee (including delivery checks for the IIT Roorkee campus), admins manage the store from their phones, and artists fulfill orders through their own portal.
+Separate from Vishal's full-time Android work at ANR Software, MySunflower.in was built outside work hours as an unpaid personal weekend project with Antigravity to explore AI-assisted full-stack development. Customers shop for handmade greeting cards and gifts in Roorkee (including delivery checks for the IIT Roorkee campus), admins manage listings from their phones, and artists fulfill orders through their own portal.
 
 Payment confirmation flow: Server validates price -> Cashfree PG v3 -> Signed webhook -> Order status update.
 
@@ -109,8 +109,8 @@ Before a restaurant can take its first order, ANR's operations team needs to set
 - **Dunn Brothers (Plum Ordering · Coffee):** Page: https://vishalsahu.github.io/apps/dunn-brothers | Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.dbc — Customers choose a pickup time, find a nearby store, and customize drinks.
 - **FD Ordering (Plum Ordering · Famous Dave's):** Page: https://vishalsahu.github.io/apps/fd-ordering | Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en — Customers compare nearby locations, check open status, and browse pickup menus with configurable platter modifiers.
 - **Velarde Daiquiris To Go (Plum Ordering · Velarde Pizza):** Page: https://vishalsahu.github.io/apps/velarde-pizza | Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en — Branded pickup specials, pizza builder, and sides built from the shared codebase via Gradle product flavors.
-- **Plant Ropan (On-demand garden care):** Page: https://vishalsahu.github.io/apps/plant-ropan | Google Play: https://play.google.com/store/apps/details?id=com.plantropan.user — Contributed to the Android app for booking gardeners for balconies, homes, or commercial gardens, supporting one-time services and ongoing plans.
-- **Sahayee Captain (Ride management):** Page: https://vishalsahu.github.io/apps/sahayee-captain | Google Play: https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee — Contributed to the driver Android app for routes, passenger lists, and contacting riders, with English and Hindi interfaces.
+- **Plant Ropan (Personal learning contribution · Garden care):** Page: https://vishalsahu.github.io/apps/plant-ropan | Google Play: https://play.google.com/store/apps/details?id=com.plantropan.user — Unpaid personal learning contribution outside work hours to the Android app for booking gardeners for balconies, homes, or commercial gardens, supporting one-time services and ongoing plans.
+- **Sahayee Captain (Personal learning contribution · Ride management):** Page: https://vishalsahu.github.io/apps/sahayee-captain | Google Play: https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee — Unpaid personal learning contribution outside work hours to the driver Android app for routes, passenger lists, and contacting riders, with English and Hindi interfaces.
 - **Plum Wifi (Store network utility):** Page: https://vishalsahu.github.io/apps/plum-wifi — Internal Android utility for store staff to configure restaurant routers, share Wi-Fi via QR code without typing passwords, and run background checks to verify terminals are on the right store network.
 
 ## Engineering Notes
