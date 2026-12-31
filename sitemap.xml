@@ -8,7 +8,7 @@
       <image:loc>https://vishalsahu.github.io/assets/og-image.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://vishalsahu.github.io/assets/robot.png</image:loc>
+      <image:loc>https://vishalsahu.github.io/assets/robot.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -40,6 +40,44 @@
   </url>
   <url>
     <loc>https://vishalsahu.github.io/work/store-onboarding</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/apps/dunn-brothers</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/apps/fd-ordering</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/apps/velarde-pizza</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/apps/plant-ropan</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://vishalsahu.github.io/assets/plant0.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/apps/sahayee-captain</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://vishalsahu.github.io/assets/sah0.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/apps/plum-wifi</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/notes/offline-first-android-pos</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>

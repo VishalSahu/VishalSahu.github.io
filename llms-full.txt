@@ -106,12 +106,17 @@ Before a restaurant can take its first order, ANR's operations team needs to set
 
 ## Additional Published Apps & Utilities
 
-- **Dunn Brothers (Plum Ordering · Coffee):** Customers choose a pickup time, find a nearby store, and customize drinks. Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.dbc
-- **FD Ordering (Plum Ordering · Famous Dave's):** Customers compare nearby locations, check open status, and browse pickup menus with configurable platter modifiers. Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en
-- **Velarde Daiquiris To Go (Plum Ordering · Velarde Pizza):** Branded pickup specials, pizza builder, and sides built from the shared codebase via Gradle product flavors. Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en
-- **Plant Ropan (On-demand garden care):** Contributed to the Android app for booking gardeners for balconies, homes, or commercial gardens, supporting one-time services and ongoing plans. Google Play: https://play.google.com/store/apps/details?id=com.plantropan.user
-- **Sahayee Captain (Ride management):** Contributed to the driver Android app for routes, passenger lists, and contacting riders, with English and Hindi interfaces. Google Play: https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee
-- **Plum Wifi (Store network utility):** Internal Android utility for store staff to configure restaurant routers, share Wi-Fi via QR code without typing passwords, and run background checks to verify terminals are on the right store network.
+- **Dunn Brothers (Plum Ordering · Coffee):** Page: https://vishalsahu.github.io/apps/dunn-brothers | Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.dbc — Customers choose a pickup time, find a nearby store, and customize drinks.
+- **FD Ordering (Plum Ordering · Famous Dave's):** Page: https://vishalsahu.github.io/apps/fd-ordering | Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en — Customers compare nearby locations, check open status, and browse pickup menus with configurable platter modifiers.
+- **Velarde Daiquiris To Go (Plum Ordering · Velarde Pizza):** Page: https://vishalsahu.github.io/apps/velarde-pizza | Google Play: https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en — Branded pickup specials, pizza builder, and sides built from the shared codebase via Gradle product flavors.
+- **Plant Ropan (On-demand garden care):** Page: https://vishalsahu.github.io/apps/plant-ropan | Google Play: https://play.google.com/store/apps/details?id=com.plantropan.user — Contributed to the Android app for booking gardeners for balconies, homes, or commercial gardens, supporting one-time services and ongoing plans.
+- **Sahayee Captain (Ride management):** Page: https://vishalsahu.github.io/apps/sahayee-captain | Google Play: https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee — Contributed to the driver Android app for routes, passenger lists, and contacting riders, with English and Hindi interfaces.
+- **Plum Wifi (Store network utility):** Page: https://vishalsahu.github.io/apps/plum-wifi — Internal Android utility for store staff to configure restaurant routers, share Wi-Fi via QR code without typing passwords, and run background checks to verify terminals are on the right store network.
+
+## Engineering Notes
+
+- **Offline-First Android POS with Room & Retries:** https://vishalsahu.github.io/notes/offline-first-android-pos — Architecture notes on treating Room as the local source of truth during Wi-Fi outages, preventing duplicate order submissions with custom Retrofit retry logic and local sync queues, moving heavy database/API work off the main thread with Kotlin Coroutines, and tuning RecyclerView on older POS tablets.
+- **Multi-Brand Android Apps with Gradle Product Flavors:** https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors — Notes on separating build-time brand identity (Gradle product flavors for separate Google Play listings) from service-time backend menu configuration (prices, availability, and modifier rules without shipping a new app release).
 
 ## Technical Skills
 

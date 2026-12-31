@@ -20,12 +20,17 @@
 
 ## Published Android Apps & Utilities
 
-- [Dunn Brothers (Plum Ordering)](https://play.google.com/store/apps/details?id=com.plum.ordering.dbc): Coffee ordering, pickup scheduling, store finder, drink customization.
-- [FD Ordering (Famous Dave's)](https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en): Barbecue pickup menu with backend-driven wing style and sauce modifiers.
-- [Velarde Daiquiris To Go (Velarde Pizza)](https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en): Branded pickup specials, pizza builder, and sides built from the shared Plum Ordering codebase.
-- [Plant Ropan](https://play.google.com/store/apps/details?id=com.plantropan.user): On-demand garden care booking app for one-time services and ongoing plans.
-- [Sahayee Captain](https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee): Bilingual (English/Hindi) ride management app for drivers.
-- Plum Wifi: Internal Android utility for configuring restaurant routers, QR Wi-Fi sharing, and validating kiosk/terminal network connections.
+- [Dunn Brothers (Plum Ordering)](https://vishalsahu.github.io/apps/dunn-brothers) ([Google Play](https://play.google.com/store/apps/details?id=com.plum.ordering.dbc)): Coffee ordering, pickup scheduling, store finder, drink customization.
+- [FD Ordering (Famous Dave's)](https://vishalsahu.github.io/apps/fd-ordering) ([Google Play](https://play.google.com/store/apps/details?id=com.plum.ordering.fd&hl=en)): Barbecue pickup menu with backend-driven wing style and sauce modifiers.
+- [Velarde Daiquiris To Go (Velarde Pizza)](https://vishalsahu.github.io/apps/velarde-pizza) ([Google Play](https://play.google.com/store/apps/details?id=com.plum.ordering.verlardepizza&hl=en)): Branded pickup specials, pizza builder, and sides built from the shared Plum Ordering codebase.
+- [Plant Ropan](https://vishalsahu.github.io/apps/plant-ropan) ([Google Play](https://play.google.com/store/apps/details?id=com.plantropan.user)): On-demand garden care booking app for one-time services and ongoing plans.
+- [Sahayee Captain](https://vishalsahu.github.io/apps/sahayee-captain) ([Google Play](https://play.google.com/store/apps/details?id=com.panchpahadies.sahayee)): Bilingual (English/Hindi) ride management app for drivers.
+- [Plum Wifi](https://vishalsahu.github.io/apps/plum-wifi): Internal Android utility for configuring restaurant routers, QR Wi-Fi sharing, and validating kiosk/terminal network connections.
+
+## Engineering Notes
+
+- [Offline-First Android POS with Room & Retries](https://vishalsahu.github.io/notes/offline-first-android-pos): Keeping checkout open during Wi-Fi drops, preventing duplicate order submissions, and keeping large menus smooth on older POS tablets.
+- [Multi-Brand Android Apps with Gradle Product Flavors](https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors): Separating build-time brand identity from service-time backend menu configuration across three Google Play listings.
 
 ## Core Technical Skills
 

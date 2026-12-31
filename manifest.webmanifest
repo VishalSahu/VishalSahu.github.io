@@ -1,0 +1,14 @@
+{
+  "name": "Vishal Sahu — Android Engineer",
+  "short_name": "Vishal Sahu",
+  "description": "Android Engineer in Noida building offline-first POS, multi-brand ordering, and payment apps across 444+ retail locations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f5",
+  "theme_color": "#faf9f5",
+  "icons": [
+    { "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

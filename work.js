@@ -119,6 +119,7 @@ const screens={
 const studyUrl=id=>'#work/'+studySlugs[id];
 const studyPageUrl=id=>'/work/'+studySlugs[id];
 const appUrl=id=>'#apps/'+appSlugs[id];
+const appPageUrl=id=>'/apps/'+appSlugs[id];
 const playUrl=id=>'https://play.google.com/store/apps/details?id='+entries[id][5];
 const appName=id=>id==='plum'?'Dunn Brothers':entries[id][1];
 const appType=id=>id==='plum'?'Plum Ordering · Coffee':entries[id][2];
@@ -130,7 +131,7 @@ function release(id){
   row.className='release-row';
   const link=document.createElement('a');
   link.className='release';
-  link.href=appUrl(id);
+  link.href=appPageUrl(id);
   link.setAttribute('aria-haspopup','dialog');
   const icon=screens[id]?'<img width="50" height="50" alt="" loading="lazy" src="assets/'+id+'-icon.'+(['sah','fd'].includes(id)?'jpg':'png')+'">':'<span class="utility">'+cover(id)+'</span>';
   link.innerHTML=icon+'<span>'+name+'<span>'+appType(id)+'</span></span>';
@@ -168,7 +169,7 @@ function openProject(name,type,content,parent=''){
     copy.textContent='Copy link';
     copy.setAttribute('aria-live','polite');
     copy.onclick=async()=>{
-      const shareUrl=location.hash.startsWith('#work/')?location.origin+'/'+location.hash.slice(1):location.href;
+      const shareUrl=(location.hash.startsWith('#work/')||location.hash.startsWith('#apps/'))?location.origin+'/'+location.hash.slice(1):location.href;
       try{await navigator.clipboard.writeText(shareUrl);copy.textContent='Link copied'}
       catch{const field=document.createElement('input');field.readOnly=true;field.value=shareUrl;field.setAttribute('aria-label','Project URL');copy.replaceWith(field);field.select()}
     };
@@ -215,13 +216,13 @@ function route(){
   article.replaceChildren();
   document.title=baseTitle;
 }
-// Keep normal links bookmarkable and crawlable: static /work/* pages work directly,
+// Keep normal links bookmarkable and crawlable: static /work/* and /apps/* pages work directly,
 // while left-clicks on the home page open the fast in-page dialog.
 document.addEventListener('click',event=>{
-  const link=event.target.closest('a[aria-haspopup="dialog"], a[href^="#work/"], a[href^="#apps/"], a[href^="/work/"]');
+  const link=event.target.closest('a[aria-haspopup="dialog"], a[href^="#work/"], a[href^="#apps/"], a[href^="/work/"], a[href^="/apps/"]');
   if(!link||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   const href=link.getAttribute('href')||'';
-  const hash=href.startsWith('/work/')?'#'+href.slice(1):link.hash;
+  const hash=(href.startsWith('/work/')||href.startsWith('/apps/'))?'#'+href.slice(1):link.hash;
   if(!hash)return;
   event.preventDefault();
   const state={portfolio:true};

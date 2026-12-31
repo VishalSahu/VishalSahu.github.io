@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Brand Android Apps with Gradle Flavors | Vishal Sahu</title>
+<meta name="description" content="How Plum Ordering ships Dunn Brothers, Famous Dave’s, and Velarde Pizza from one Android codebase using Gradle product flavors and backend-driven menus.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Vishal Sahu">
+<link rel="canonical" href="https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors">
+<link rel="alternate" type="text/plain" href="https://vishalsahu.github.io/llms.txt" title="LLM-friendly portfolio summary">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://vishalsahu.github.io/sitemap.xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multi-Brand Android Apps with Gradle Product Flavors">
+<meta property="og:description" content="Separating build-time brand packaging from service-time backend menu configuration across three Google Play releases.">
+<meta property="og:url" content="https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors">
+<meta property="og:site_name" content="Vishal Sahu — Android Engineer">
+<meta property="og:image" content="https://vishalsahu.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multi-Brand Android Apps with Gradle Flavors | Vishal Sahu">
+<meta name="twitter:description" content="One Android codebase powering Dunn Brothers, Famous Dave’s, and Velarde Pizza on Google Play.">
+<meta name="twitter:image" content="https://vishalsahu.github.io/assets/og-image.png">
+<link rel="icon" href="../mark.svg">
+<link rel="preload" as="font" href="../assets/inter.ttf" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>.case{max-width:780px;margin:0 auto;padding:36px 0 72px}.case h1{font-size:clamp(34px,4.5vw,58px);margin:14px 0 12px;letter-spacing:-.045em;line-height:1.08}.case .lead{font-size:clamp(19px,1.9vw,24px);font-weight:580;color:var(--ink);letter-spacing:-.03em;margin:10px 0 18px;line-height:1.3}.case h2{font-size:22px;line-height:1.25;letter-spacing:-.035em;font-weight:700;margin:32px 0 8px}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Multi-Brand Android Apps with Gradle Product Flavors and Backend-Driven Menus",
+      "description": "Architecture notes on how Plum Ordering packages Dunn Brothers, Famous Dave's, and Velarde Pizza from one Android codebase while keeping menus configurable without app updates.",
+      "url": "https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors",
+      "image": "https://vishalsahu.github.io/assets/og-image.png",
+      "author": { "@type": "Person", "@id": "https://vishalsahu.github.io/#person", "name": "Vishal Sahu", "url": "https://vishalsahu.github.io/" },
+      "publisher": { "@type": "Person", "name": "Vishal Sahu", "url": "https://vishalsahu.github.io/" },
+      "about": ["Gradle Product Flavors", "Multi-Tenant Android", "Backend-Driven UI", "Kotlin", "Google Play"],
+      "dateModified": "2026-12-31",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Vishal Sahu", "item": "https://vishalsahu.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://vishalsahu.github.io/#engineering" },
+        { "@type": "ListItem", "position": 3, "name": "Multi-Brand Gradle Product Flavors", "item": "https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+</svg>
+<header>
+<a class="logo" href="/" aria-label="Vishal Sahu home">VS<i>.</i></a>
+<nav id="links"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#engineering">Engineering</a><a href="/#about">About</a></nav>
+<a class="pill" href="/#contact">Let’s talk <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Navigation menu"><svg><path d="M1 6h20M1 15h20"/></svg></button>
+</header>
+<main>
+<article class="case">
+<a class="project-link" href="/#engineering">← Back to engineering practices</a>
+<small>Engineering note · Multi-brand Android</small>
+<h1>Multi-brand Android apps with Gradle product flavors<i>.</i></h1>
+<p class="lead">Deciding which changes belong in an app build — and which belong in backend menu configuration.</p>
+<p>When multiple restaurant brands run on one ordering platform, duplicating repositories quickly breaks down. Every checkout fix, Stripe update, or loyalty change would have to be ported and tested separately. In Plum Ordering, we split changes into two layers.</p>
+<figure>
+<figcaption>Build-time vs. service-time configuration</figcaption>
+<small>At build time (new Play Store release)</small>
+<ol><li>Shared Android code</li><li>Gradle product flavors</li><li>Branded Play listings</li></ol>
+<small>During service (no app update needed)</small>
+<ol><li>Store updates menu</li><li>Backend configuration</li><li>Android menu updates</li></ol>
+</figure>
+<h2>1. Brand identity at build time with Gradle product flavors</h2>
+<p>Core ordering, Stripe payments, gift cards, QR loyalty redemption, and kitchen order tracking live in a single Android codebase. Gradle product flavors package each restaurant’s identity separately so each brand ships its own Google Play listing while reusing the same tested checkout flow.</p>
+<h2>2. Menu rules at service time from the backend</h2>
+<p>Restaurants cannot wait for a Google Play review to mark an item sold out or adjust modifier rules. I built menu screens driven by backend configuration for prices, availability, and modifier constraints — for example, a Famous Dave’s sampler platter requiring one wing style and allowing several sauces.</p>
+<h2>3. Published releases on Google Play</h2>
+<p>Three separate restaurant apps ship from this shared codebase: <a class="project-link" href="/apps/dunn-brothers">Dunn Brothers</a>, <a class="project-link" href="/apps/fd-ordering">FD Ordering (Famous Dave’s)</a>, and <a class="project-link" href="/apps/velarde-pizza">Velarde Daiquiris To Go (Velarde Pizza)</a>.</p>
+<p class="result">One codebase, three Google Play listings, and menu updates that reach customers during service without shipping a new build.</p>
+<p><a class="project-link" href="/work/plum-ordering">View Plum Ordering case study →</a> &nbsp;·&nbsp; <a class="project-link" href="/notes/offline-first-android-pos">Read offline-first POS note →</a></p>
+</article>
+</main>
+<footer id="contact"><small>Interested in Senior Android Developer roles</small><h2>Let’s talk<i>.</i></h2>
+<a href="mailto:vishalsahu.live@gmail.com">vishalsahu.live@gmail.com <svg><use href="#arrow"/></svg></a>
+<div><a href="https://www.linkedin.com/in/sahu-vishal/" rel="me noopener">LinkedIn ↗</a><a href="https://github.com/VishalSahu" rel="me noopener">GitHub ↗</a><a href="../assets/Vishal-Sahu.pdf" rel="nofollow" download>Résumé ↓</a><a href="/">Home ↑</a></div></footer>
+<script>const m=document.querySelector('#menu'),t=s=>{document.querySelector('nav').classList.toggle('open',s);m.setAttribute('aria-expanded',s)};document.addEventListener('click',e=>t(m.contains(e.target)&&m.getAttribute('aria-expanded')==='false'));document.addEventListener('keydown',e=>{if(e.key==='Escape')t(false)});</script>
+</body>
+</html>
