@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vishalsahu.github.io/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://vishalsahu.github.io/assets/og-image.png</image:loc>
     </image:image>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://vishalsahu.github.io/work/plum-ordering</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://vishalsahu.github.io/assets/plum0.jpg</image:loc>
     </image:image>
@@ -29,18 +29,18 @@
   </url>
   <url>
     <loc>https://vishalsahu.github.io/work/plum-pos</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://vishalsahu.github.io/work/mysunflower</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://vishalsahu.github.io/assets/sunflower.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://vishalsahu.github.io/work/store-onboarding</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://vishalsahu.github.io/apps/dunn-brothers</loc>
@@ -74,10 +74,10 @@
   </url>
   <url>
     <loc>https://vishalsahu.github.io/notes/offline-first-android-pos</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://vishalsahu.github.io/notes/multi-brand-gradle-product-flavors</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
